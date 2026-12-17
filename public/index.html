@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APK SHARE</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="shell">
+  <header><div class="logo">APK<span>SHARE</span></div><div class="pill">PRIVATE LINK</div></header>
+  <section class="hero">
+    <div class="icon">↥</div><h1>Share your app.<br><span>Simply.</span></h1>
+    <p>Upload one APK and get a private download link that expires automatically after 24 hours.</p>
+  </section>
+  <section class="panel">
+    <form id="uploadForm">
+      <label class="drop" for="apk">
+        <div class="fileicon">APK</div>
+        <strong id="fileTitle">Choose your APK file</strong>
+        <small id="fileSub">Tap to browse files on your phone · Max 300 MB</small>
+        <input id="apk" name="apk" type="file" accept=".apk,application/vnd.android.package-archive" required>
+      </label>
+      <button id="uploadBtn" type="submit">Upload APK <span>→</span></button>
+    </form>
+    <div id="message" class="message" aria-live="polite"></div>
+  </section>
+  <section id="result" class="panel result" hidden>
+    <div class="success">✓</div><h2>Your link is ready</h2>
+    <p id="filename" class="filename"></p>
+    <div class="linkrow"><input id="shareLink" readonly><button id="copyBtn" class="copy">Copy</button></div>
+    <div class="expiry"><span>⏱</span> Expires <strong id="expiryTime">in 24 hours</strong></div>
+    <p class="hint">Anyone who has this link can download the APK until it expires.</p>
+  </section>
+  <section id="existing" class="panel existing" hidden>
+    <div class="smallcap">CURRENT UPLOAD</div><strong id="existingName"></strong>
+    <p id="existingExpiry"></p>
+    <button id="copyExisting" class="secondary">Copy current link</button>
+    <p class="hint">Uploading another APK replaces this one and starts a new 24-hour expiry.</p>
+  </section>
+  <footer>ONE APP AT A TIME <i>·</i> AUTO-EXPIRES IN 24 HOURS</footer>
+</main>
+<script src="/app.js"></script>
+</body></html>
